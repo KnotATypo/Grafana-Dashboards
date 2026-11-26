@@ -50,7 +50,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT\n  integral(\n    time_weight(\n      'LOCF', -- Last observation carried forward\n      timestamp,\n      LEAST(value, 2000)\n    )\n  ) / 3600 / 1000 * ${rate} AS cost,\n  entity_id\nFROM plug_power\nWHERE entity_id = ${entity_id:sqlstring}\n  AND timestamp \u003e= $__timeFrom()\n  AND timestamp \u003c $__timeTo()\nGROUP BY entity_id;",
+                        "rawSql": "SELECT\n  SUM(LEAST(value, 2000) * EXTRACT(EPOCH FROM (next_ts - timestamp)))\n    / 3600 / 1000 * ${rate} AS cost,\n  entity_id\nFROM (\n  SELECT\n    entity_id,\n    timestamp,\n    value,\n    LEAD(timestamp) OVER (PARTITION BY entity_id ORDER BY timestamp) AS next_ts\n  FROM plug_power\n  WHERE entity_id = ${entity_id:sqlstring}\n    AND timestamp \u003e= $__timeFrom()\n    AND timestamp \u003c $__timeTo()\n) t\nWHERE next_ts IS NOT NULL\nGROUP BY entity_id;",
                         "sql": {
                           "columns": [
                             {
@@ -128,7 +128,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.2.2"
+            "version": "13.3.1"
           }
         }
       },
@@ -365,7 +365,7 @@
                 }
               }
             },
-            "version": "13.2.2"
+            "version": "13.3.1"
           }
         }
       },
@@ -601,7 +601,7 @@
                 }
               }
             },
-            "version": "13.2.2"
+            "version": "13.3.1"
           }
         }
       }
