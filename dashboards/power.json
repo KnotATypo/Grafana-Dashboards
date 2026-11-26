@@ -688,8 +688,8 @@
         "kind": "ConstantVariable",
         "spec": {
           "current": {
-            "text": "0.2618",
-            "value": "0.2618"
+            "text": "0.2772",
+            "value": "0.2772"
           },
           "description": "Current power rate at $/kWh",
           "hide": "hideVariable",
@@ -706,11 +706,11 @@
           "current": {
             "text": [
               "sensor.plug_living_tv_power",
-              "sensor.plug_josh_office_pc_power"
+              "sensor.plug_bedroom_ac_power"
             ],
             "value": [
               "sensor.plug_living_tv_power",
-              "sensor.plug_josh_office_pc_power"
+              "sensor.plug_bedroom_ac_power"
             ]
           },
           "definition": "SELECT DISTINCT(entity_id) \nFROM plug_power\nWHERE timestamp \u003e (NOW() - interval '7d');",
