@@ -248,6 +248,10 @@
                       {
                         "id": "max",
                         "value": 2000
+                      },
+                      {
+                        "id": "custom.lineInterpolation",
+                        "value": "stepAfter"
                       }
                     ]
                   },
