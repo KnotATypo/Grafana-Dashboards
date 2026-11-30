@@ -128,7 +128,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -229,7 +229,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": 1800000,
+                    "insertNulls": 1200000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -365,7 +365,7 @@
                 }
               }
             },
-            "version": "13.3.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -601,7 +601,7 @@
                 }
               }
             },
-            "version": "13.3.1"
+            "version": "13.3.2"
           }
         }
       }
